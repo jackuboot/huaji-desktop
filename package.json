@@ -85,7 +85,7 @@
         }
       ],
       "icon": "assets/icon.ico",
-      "artifactName": "${productName}-${version}-${arch}.${ext}"
+      "artifactName": "${name}-${version}-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -95,11 +95,13 @@
       "createStartMenuShortcut": true,
       "shortcutName": "花集 Huaji",
       "installerIcon": "assets/icon.ico",
-      "uninstallDisplayName": "花集 Huaji"
+      "uninstallDisplayName": "花集 Huaji",
+      "artifactName": "${name}-${version}-setup-${arch}.${ext}"
     },
     "portable": {
-      "artifactName": "${productName}-${version}-portable-${arch}.${ext}"
-    }
+      "artifactName": "${name}-${version}-portable-${arch}.${ext}"
+    },
+    "artifactName": "${name}-${version}-${arch}.${ext}"
   },
   "license": "MIT"
 }

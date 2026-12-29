@@ -37,12 +37,14 @@ jobs:
         run: npm run dist
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          ELECTRON_BUILDER_ALLOW_UNRESOLVED_DEPENDENCIES: 'true'
 
       - name: Stage unsigned binaries
+        shell: bash
         run: |
-          mkdir stage
-          copy "release\花集 Huaji-*-x64.exe" stage\
-          dir stage
+          mkdir -p stage
+          cp release/*.exe stage/
+          ls -la stage
 
       - name: Upload unsigned artifacts
         id: upload
