@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#faf8f2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="花集" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>花集 · iPhone 直传</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M29.8 17.6 C27.5 12.9 29.2 7.5 32.2 7.0 C35.2 7.9 36.8 13.0 34.5 17.7"></path>
+            <path d="M35.2 18.9 C40.2 15.5 46.2 17.0 48.0 21.0 C45.6 25.0 39.8 25.2 37.0 22.4"></path>
+            <path d="M35.6 26.0 C40.0 28.7 41.6 34.5 38.9 37.7 C35.0 37.3 32.1 33.1 32.4 29.0"></path>
+            <path d="M28.3 26.3 C28.0 31.0 24.6 35.0 20.7 34.5 C19.4 30.8 22.6 26.8 26.8 25.3"></path>
+            <path d="M26.9 18.4 C22.3 16.2 20.2 11.2 22.5 8.0 C26.3 8.3 29.4 12.5 29.8 16.8"></path>
+            <path d="M32 26.2 C31.5 35.0 31.8 45.4 32.5 55.6"></path>
+            <path d="M31.9 44.5 C27.6 39.9 21.6 39.8 19.4 44.4"></path>
+            <path d="M19.4 44.4 C22.4 46.4 26.0 46.6 28.8 45.5"></path>
+          </g>
+          <circle cx="32" cy="22" r="3.4" fill="#ffcc00"></circle>
+        </svg>
+        <span><strong>Huaji</strong><small>花集 · iPhone 端</small></span>
+      </div>
+      <span class="badge">LOCAL LINK</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">IPHONE → MAC / PC · 局域网直传</div>
+      <h1>扫一扫<br /><em>把一朵花交给电脑</em></h1>
+      <p class="lead">用 iPhone 相机扫电脑上的二维码即可自动握手。原图只在这一台电脑的内存里，不过服务器、不落磁盘、不需要账号。</p>
+    </section>
+
+    <section id="link-card" class="card link-card" hidden>
+      <div class="link-top">
+        <span id="link-dot" class="dot"></span>
+        <span id="link-title">正在与电脑握手…</span>
+        <span id="countdown" class="countdown">--:--</span>
+      </div>
+      <div id="link-detail" class="link-detail"></div>
+      <button id="unlink-btn" class="link-btn" type="button" hidden>断开 / 重新扫码</button>
+    </section>
+
+    <section id="panel-pair" class="card">
+      <div class="step-title">01 · 输入电脑上的 6 位配对码</div>
+      <p class="step-note">正常流程无需输入：直接用 iPhone 相机扫电脑屏幕的二维码，会自动完成这一步。</p>
+      <input id="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="6 位配对码" />
+      <button id="pair-btn" class="btn" type="button">连接电脑</button>
+      <p id="pair-msg" class="msg" role="status"></p>
+    </section>
+
+    <section id="panel-send" class="card" hidden>
+      <div class="step-title">02 · 选一朵花的原图</div>
+      <div class="pickers">
+        <label class="btn btn-soft">直接拍照<input id="pick-camera" type="file" accept="image/*" capture="environment" hidden /></label>
+        <label class="btn btn-soft">从相册选择<input id="pick-album" type="file" accept="image/*" hidden /></label>
+      </div>
+      <div id="preview" class="preview" hidden>
+        <img id="preview-img" alt="待发送的花朵原图预览" />
+        <div id="file-info" class="file-info"></div>
+      </div>
+      <label class="note-field">
+        <span>附一句话给电脑（可选）</span>
+        <input id="note" type="text" maxlength="120" placeholder="例如：向日葵 · 清晨逆光" />
+      </label>
+      <div id="progress-wrap" class="progress-wrap" hidden>
+        <div class="progress"><span id="progress-bar"></span></div>
+        <div id="progress-text" class="progress-text">0%</div>
+      </div>
+      <button id="send-btn" class="btn" type="button" disabled>直传到电脑</button>
+      <p id="send-msg" class="msg" role="status"></p>
+    </section>
+
+    <section id="panel-receipt" class="card receipt" hidden>
+      <div class="step-title">03 · 电脑端回执</div>
+      <div id="receipt-body" class="receipt-body">等待第一张原图…</div>
+      <div id="history" class="history"></div>
+    </section>
+
+    <section id="install-hint" class="install" hidden>
+      <button id="install-toggle" class="install-head" type="button" aria-expanded="false">
+        <span>把它装到 iPhone 主屏幕，像 App 一样打开</span><span class="chev">⌄</span>
+      </button>
+      <div id="install-body" class="install-body" hidden>
+        在 Safari 中点底部「分享」→「添加到主屏幕」。之后从主屏幕图标直接进入全屏，扫码配对同样生效。无需 App Store，也无需审核。
+      </div>
+    </section>
+
+    <footer class="foot">同一 Wi-Fi 直连 · 原图不经云端、不写磁盘 · 关闭电脑端即清空内存</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

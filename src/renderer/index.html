@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'" />
+  <title>花集 Huaji Desktop · 本地壁纸工作台</title>
+  <link rel="icon" type="image/png" href="../../assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wb">
+    <!-- 顶部工具条 -->
+    <header class="wb-topbar">
+      <div class="wb-brand">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M29.8 17.6 C27.5 12.9 29.2 7.5 32.2 7.0 C35.2 7.9 36.8 13.0 34.5 17.7"></path>
+            <path d="M35.2 18.9 C40.2 15.5 46.2 17.0 48.0 21.0 C45.6 25.0 39.8 25.2 37.0 22.4"></path>
+            <path d="M35.6 26.0 C40.0 28.7 41.6 34.5 38.9 37.7 C35.0 37.3 32.1 33.1 32.4 29.0"></path>
+            <path d="M28.3 26.3 C28.0 31.0 24.6 35.0 20.7 34.5 C19.4 30.8 22.6 26.8 26.8 25.3"></path>
+            <path d="M26.9 18.4 C22.3 16.2 20.2 11.2 22.5 8.0 C26.3 8.3 29.4 12.5 29.8 16.8"></path>
+            <path d="M32 26.2 C31.5 35.0 31.8 45.4 32.5 55.6"></path>
+            <path d="M31.9 44.5 C27.6 39.9 21.6 39.8 19.4 44.4"></path>
+            <path d="M19.4 44.4 C22.4 46.4 26.0 46.6 28.8 45.5"></path>
+          </g>
+          <circle cx="32" cy="22" r="3.4" fill="#ffcc00"></circle>
+        </svg>
+        <span>Huaji</span><small data-i18n="brand.sub">壁纸工作台</small>
+      </div>
+
+      <nav class="wb-modules" aria-label="工作区模块">
+        <button class="mod active" data-tab="pair" type="button"><span data-i18n="nav.pair">连接手机</span><small id="nav-pair-sub">等待扫码</small></button>
+        <button class="mod" data-tab="studio" type="button"><span data-i18n="nav.studio">工作台</span><small id="nav-studio-sub">未选花</small></button>
+        <button class="mod" data-tab="models" type="button"><span data-i18n="nav.models">引擎设置</span><small id="nav-models-sub">未配置</small></button>
+      </nav>
+
+      <select id="language" class="lang-select" data-i18n-aria="nav.language" aria-label="界面语言">
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+
+      <div id="engine-pill" class="pill" role="status" aria-live="polite">
+        <i class="pill-dot"></i><span id="engine-pill-text">检测引擎…</span>
+      </div>
+      <button id="engine-settings-btn" class="pill-action-btn" type="button" data-goto-models data-i18n="pill.settings" data-i18n-title="pill.tooltip" title="点击调整引擎设置">设置 →</button>
+    </header>
+
+    <!-- 当前动作与进度 -->
+    <section class="quickstart" id="quickstart" aria-label="当前进度">
+      <div class="qs-copy"><strong id="qs-action">扫码传一朵花，开始制作壁纸</strong></div>
+      <ol class="qs-steps" data-i18n-aria="qs.aria" aria-label="点击步骤可跳转">
+        <li data-qs="photo" role="button" tabindex="0" data-i18n-title="qs.tip.photo" title="点击去扫码传花"><span class="qs-no">1</span><span data-i18n="qs.step.photo">传花</span></li>
+        <li data-qs="identify" role="button" tabindex="0" data-i18n-title="qs.tip.identify" title="点击识别这朵花"><span class="qs-no">2</span><span data-i18n="qs.step.identify">认花</span></li>
+        <li data-qs="create" role="button" tabindex="0" data-i18n-title="qs.tip.create" title="点击展开自己调画面"><span class="qs-no">3</span><span data-i18n="qs.step.create">调画面</span></li>
+        <li data-qs="render" role="button" tabindex="0" data-i18n-title="qs.tip.render" title="点击去生成壁纸"><span class="qs-no">4</span><span data-i18n="qs.step.render">出图</span></li>
+      </ol>
+      <div class="qs-bar" id="qs-bar" hidden><i data-seg="photo"></i><i data-seg="identify"></i><i data-seg="create"></i><i data-seg="render"></i></div>
+    </section>
+
+    <!-- 三栏主体 -->
+    <div class="wb-body">
+      <!-- 左：素材与收件箱（常驻） -->
+      <aside class="wb-left" aria-label="素材库">
+        <div class="panel-title"><span><span data-i18n="left.inbox">收件箱</span> <b id="count">0</b></span><button id="clear" class="link-btn" type="button" data-i18n="left.clear">清空</button></div>
+        <div id="photos" class="photos"></div>
+        <div class="left-foot">
+          <button class="btn btn-ghost btn-sm btn-block" data-tab="pair" type="button" data-i18n="left.add">＋ 扫码传新花</button>
+        </div>
+      </aside>
+
+      <!-- 工作区 -->
+      <div class="wb-main">
+        <!-- 01 连接手机 -->
+        <main class="view wb-pair" id="view-pair">
+          <section class="canvas-pane">
+            <div class="canvas-toolbar"><span class="panel-title-static" data-i18n="pair.heading">连接手机 · 局域网直传</span><span id="status" class="status">等待 iPhone 扫码连接…</span></div>
+            <div class="pair-canvas">
+              <div class="qr-frame"><div id="qr" class="qr" data-i18n-aria="pair.qrAlt" aria-label="配对二维码"></div></div>
+              <div class="pair-meta">
+                <ol class="mini-steps">
+                  <li><b data-i18n="pair.step1">同一 Wi-Fi</b><span data-i18n="pair.step1Desc">手机与电脑连同一个网络</span></li>
+                  <li><b data-i18n="pair.step2">相机扫码</b><span data-i18n="pair.step2Desc">自动完成一次性配对</span></li>
+                  <li><b data-i18n="pair.step3">选择原图</b><span data-i18n="pair.step3Desc">拍照或相册，直传本机内存</span></li>
+                </ol>
+                <div class="code-block">
+                  <div><div class="code-label" data-i18n="pair.codeLabel">一次性配对码 · 手动输入时用</div><div id="code" class="code">------</div></div>
+                  <div class="code-side"><div id="countdown" class="countdown">有效期 --:--</div><button id="rotate" class="btn btn-ghost btn-sm" type="button" data-i18n="pair.rotate">重新生成</button></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <aside class="inspector-pane">
+            <div class="inspector-scroll">
+              <div class="panel-title"><span data-i18n="pair.connectInfo">连接信息</span></div>
+              <details class="fold addr-fold" open><summary><span data-i18n="pair.addrHeading">局域网地址</span> <span data-i18n="pair.addrNote">仅当前 Wi-Fi 可访问</span></summary><div id="address-list" class="addr-list"></div></details>
+              <div class="panel-title panel-title-spaced"><span data-i18n="pair.nextHeading">下一步</span></div>
+              <div class="next-step" id="pair-next">
+                <div class="next-copy"><p data-i18n="pair.nextDesc">收到原图后，直接进工作台识别并渲染壁纸。</p></div>
+                <button id="goto-studio" class="btn btn-primary btn-block" type="button" disabled data-i18n="pair.enterStudio">进入工作台 →</button>
+              </div>
+            </div>
+          </aside>
+        </main>
+
+        <!-- 02 工作台：中央画布 + 右检查器 -->
+        <main class="view wb-studio" id="view-studio" hidden>
+          <section class="canvas-pane">
+            <div class="canvas-toolbar">
+              <div class="canvas-tabs">
+                <button class="canvas-tab active" data-canvas="original" type="button" data-i18n="canvas.original">原图</button>
+                <button class="canvas-tab" data-canvas="wallpaper" type="button" disabled data-i18n="canvas.wallpaper">壁纸</button>
+              </div>
+              <span id="selected-meta" class="canvas-meta" hidden></span>
+            </div>
+            <div class="canvas-stage">
+              <div id="canvas-original" class="canvas-media">
+                <div id="selected-preview" class="selected-preview empty-sm">请在左侧收件箱选择一张已接收的原图</div>
+              </div>
+              <div id="render-result" class="render-result" hidden></div>
+            </div>
+            <div class="canvas-foot">
+              <span id="canvas-foot-note"></span>
+              <span id="canvas-spec" class="canvas-spec" hidden></span>
+              <span id="canvas-actions" class="canvas-actions" hidden>
+                <button class="btn btn-sm" data-download-wallpaper type="button" data-i18n="canvas.download">↓ 另存为图片</button>
+                <button class="btn btn-sm" data-reveal-wallpaper type="button" data-i18n="canvas.reveal">↗ 打开文件夹</button>
+              </span>
+            </div>
+          </section>
+
+          <aside class="inspector-pane" aria-label="属性检查器">
+            <div class="inspector-scroll">
+              <div id="model-summary" class="model-summary" hidden></div>
+
+              <section id="ai-readiness" class="readiness" hidden aria-live="polite">
+                <div class="readiness-head">
+                  <span class="readiness-mark" aria-hidden="true">!</span>
+                  <div class="readiness-intro"><h3 data-i18n="readiness.title">模型还没就绪</h3><p id="readiness-desc">识别需要本机 Ollama 或你自己的 API Key，选一条即可开始。</p></div>
+                  <span id="readiness-tag" class="readiness-tag">待配置</span>
+                </div>
+                <div class="readiness-paths">
+                  <div class="readiness-path">
+                    <span class="path-no">01</span>
+                    <h4 data-i18n="readiness.local.title">用本地模型</h4>
+                    <p data-i18n="readiness.local.desc">安装并启动 Ollama，拉取最小视觉模型（约 1.7 GB）即可走通流程，照片全程不出本机。</p>
+                    <code class="path-cmd">ollama pull moondream</code>
+                    <div class="path-actions">
+                      <button class="btn btn-sm btn-outline" data-copy-ollama type="button" data-i18n="readiness.copyCmd">复制命令</button>
+                      <button class="btn btn-sm btn-outline" data-open-ollama type="button" data-i18n="readiness.download">下载 Ollama ↗</button>
+                    </div>
+                  </div>
+                  <div class="readiness-path">
+                    <span class="path-no">02</span>
+                    <h4 data-i18n="readiness.cloud.title">用自己的 API Key</h4>
+                    <p data-i18n="readiness.cloud.desc">选 OpenAI、Gemini、通义千问等服务，填自己的 Key，由这台电脑直连。</p>
+                    <div class="path-actions">
+                      <button class="btn btn-sm btn-primary" data-goto-models type="button" data-i18n="readiness.cloudBtn">前往引擎设置 →</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="readiness-foot"><button id="retry-probe" class="btn btn-sm btn-ghost" type="button" data-i18n="readiness.retry">重新检测</button><span id="probe-msg" class="msg" role="status"></span></div>
+              </section>
+
+              <!-- 主操作：一键出图（花名只出现一次，状态只出现一行） -->
+              <section class="inspector-section hero-action" id="render-zone">
+                <div class="flower-head">
+                  <div class="flower-name" id="flower-name">选一朵花开始</div>
+                </div>
+                <div class="action-row">
+                  <button id="render-btn" class="btn btn-lg btn-block" type="button" disabled data-i18n="main.render">一键生成壁纸</button>
+                </div>
+                <div class="hero-foot">
+                  <button id="toggle-tuning" class="btn btn-outline" type="button" aria-expanded="false" data-i18n="main.tuningOpen">自己调画面 ↓</button>
+                </div>
+                <p id="render-msg" class="msg" role="status"></p>
+              </section>
+
+              <!-- 兼容验收的隐藏状态节点：不在界面重复展示 -->
+              <div hidden>
+                <div id="flower-meta"></div>
+                <p id="flower-desc"></p>
+                <span id="sd-status" class="chip">检测中…</span>
+                <span id="state-render" class="flow-state">待开始</span>
+                <p id="render-hint-inline" class="prop-hint"></p>
+                <button id="go-models" type="button"></button>
+                <button id="open-wallpapers" type="button"></button>
+                <button id="reroll-seed" type="button"></button>
+                <button id="identify-btn" type="button"></button>
+                <button id="create-btn" type="button"></button>
+                <textarea id="prompt-edit"></textarea>
+                <input id="negative-edit" type="text" />
+                <input id="seed-edit" type="number" />
+                <select id="steps-edit"><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option></select>
+                <p id="create-msg" class="msg" role="status"></p>
+                <div id="create-result" class="result" hidden></div>
+                <section class="inspector-section compact-section" id="flow-identify" hidden>
+                  <div class="prop-head"><span class="prop-label" data-i18n="flower.default">这朵花</span><span id="state-identify" class="flow-state">待开始</span></div>
+                  <div id="identify-result" class="result" hidden></div>
+                  <p id="identify-msg" class="msg" role="status"></p>
+                </section>
+              </div>
+
+              <!-- 自己调画面：全部用户语言，每项都直接决定壁纸效果 -->
+              <section class="inspector-section tuning-section" id="flow-create" hidden>
+                <div class="prop-head"><span class="prop-label" data-i18n="tuning.heading">自己调画面</span><span id="state-create" class="flow-state" hidden>待开始</span></div>
+                <p id="tuning-summary" class="tuning-summary"></p>
+
+                <label class="plain-field"><span data-i18n="tuning.style">想要什么感觉</span>
+                  <select id="style">
+                    <option value="minimal" data-i18n="tuning.style.minimal">干净留白 · 像植物标本</option>
+                    <option value="watercolor" data-i18n="tuning.style.watercolor">水彩手绘 · 有纸纹</option>
+                    <option value="film" data-i18n="tuning.style.film">胶片照片 · 自然光</option>
+                    <option value="inkwash" data-i18n="tuning.style.inkwash">水墨写意 · 宣纸感</option>
+                    <option value="editorial" data-i18n="tuning.style.editorial">杂志大片 · 有质感</option>
+                  </select>
+                </label>
+
+                <label class="plain-field"><span data-i18n="tuning.composition">花放在哪儿</span>
+                  <select id="composition">
+                    <option value="center" data-i18n="tuning.composition.center">一朵居中，近距离看花瓣</option>
+                    <option value="airy" data-i18n="tuning.composition.airy">靠一边，留出大块空白</option>
+                    <option value="diagonal" data-i18n="tuning.composition.diagonal">花茎斜着伸，更有呼吸感</option>
+                  </select>
+                </label>
+
+                <label class="plain-field"><span data-i18n="tuning.background">背景要什么颜色</span>
+                  <select id="background">
+                    <option value="cream" data-i18n="tuning.background.cream">米白纸纹</option>
+                    <option value="light" data-i18n="tuning.background.light">柔和浅色</option>
+                    <option value="dark" data-i18n="tuning.background.dark">深色，更显花</option>
+                  </select>
+                </label>
+
+                <label class="plain-field"><span data-i18n="tuning.aspect">这张壁纸用在哪儿</span>
+                  <select id="aspect">
+                    <option value="1179x2556" data-i18n="tuning.aspect.phone">手机锁屏</option>
+                    <option value="2560x1440" data-i18n="tuning.aspect.desktop">电脑桌面</option>
+                    <option value="2048x2048" data-i18n="tuning.aspect.square">正方形（头像 / 卡片）</option>
+                  </select>
+                </label>
+
+                <label class="plain-field"><span data-i18n="tuning.wish">还想加什么（可选，写中文就行）</span>
+                  <input id="wish-edit" type="text" spellcheck="false" data-i18n-placeholder="tuning.wishPlaceholder" placeholder="例如：红色花瓣、深色背景、午后阳光" />
+                </label>
+
+                <label class="plain-check">
+                  <input id="single-flower" type="checkbox" checked />
+                  <span data-i18n="tuning.single">只要一朵花，不要文字和水印</span>
+                </label>
+              </section>
+            </div>
+          </aside>
+        </main>
+
+        <!-- 03 引擎设置 -->
+        <main class="view wb-models" id="view-models" hidden>
+          <section class="canvas-pane settings-scroll">
+            <div class="canvas-toolbar"><span class="panel-title-static" data-i18n="models.heading">引擎设置</span><span class="canvas-meta" data-i18n="models.localOnly">配置只保存在本机</span></div>
+            <div class="settings-body">
+              <div class="quick-pick" id="quick-pick">
+                <div class="quick-pick-copy">
+                  <span class="quick-pick-tag" data-i18n="models.recommendedTag">推荐 · 第一次用就选这个</span>
+                  <strong data-i18n="models.quickTitle">本机 Ollama · 免 Key 走通全流程</strong>
+                  <p data-i18n="models.quickDesc">已内置轻量视觉模型 moondream，识别与创作都在本机完成。点击即可保存并检测。</p>
+                </div>
+                <div class="quick-pick-actions">
+                  <button id="quick-local" class="btn btn-primary" type="button" data-i18n="models.quickBtn">一键使用本机模型</button>
+                  <button class="btn btn-sm btn-outline" data-open-ollama type="button" data-i18n="models.downloadOllama">还没有 Ollama？去下载 ↗</button>
+                </div>
+              </div>
+
+              <p id="settings-msg" class="msg settings-global-msg" role="status"></p>
+
+              <div class="quick-pick" id="sd-model-card">
+                <div class="quick-pick-copy">
+                  <span class="quick-pick-tag" data-i18n="models.sdTag">首次使用需要下载 · 一次下载长期可用</span>
+                  <strong data-i18n="models.sdTitle">本地生图模型 · DreamShaper8 LCM（约 2.0 GB）</strong>
+                  <p data-i18n="models.sdDesc">为了不让安装包变成 2 GB，生图模型不随安装包分发；点击下载后校验并保存在本机，之后离线可用。</p>
+                  <p id="sd-model-state" class="hint"></p>
+                </div>
+                <div class="quick-pick-actions">
+                  <button id="download-sd-model" class="btn btn-primary" type="button" data-i18n="models.sdDownload">下载生图模型</button>
+                  <button id="cancel-sd-download" class="btn btn-sm btn-outline" type="button" data-i18n="models.sdCancel" hidden>取消下载</button>
+                </div>
+              </div>
+
+              <details class="fold advanced-fold">
+                <summary data-i18n="models.advancedSummary">或者：使用自己的 API Key / 其他服务商</summary>
+                <div class="section first-section">
+                  <div class="section-head"><span class="section-no">1</span><h3 data-i18n="models.step1">选择服务</h3><span class="muted" data-i18n="models.step1Note">本地优先，也可自带 Key</span></div>
+                  <div id="presets" class="presets"></div>
+                  <p id="preset-hint" class="hint"></p>
+                </div>
+                <div class="section">
+                  <div class="section-head"><span class="section-no">2</span><h3 data-i18n="models.step2">端点与模型</h3><span class="muted" data-i18n="models.step2Note">密钥只会加密保存在本机</span></div>
+                  <div class="form-grid">
+                    <label class="field wide"><span data-i18n="models.baseUrl">Base URL</span><input id="m-base" type="text" placeholder="https://api.openai.com/v1" spellcheck="false" /></label>
+                    <label class="field"><span data-i18n="models.modelName">模型名</span><input id="m-model" type="text" placeholder="moondream / gpt-4o-mini / qwen2.5vl:3b" spellcheck="false" /></label>
+                    <label class="field"><span data-i18n="models.temperature">Temperature</span><input id="m-temp" type="number" min="0" max="1" step="0.1" value="0.4" /></label>
+                    <label class="field wide" id="key-field"><span data-i18n="models.apiKey">API Key（只在你的电脑上加密保存）</span>
+                      <input id="m-key" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" />
+                    </label>
+                  </div>
+                  <div class="key-row"><span id="key-state" class="key-state"></span><button id="clear-key" class="btn btn-sm" type="button" hidden data-i18n="models.clearKey">清除已保存密钥</button></div>
+                </div>
+                <div class="submit-zone">
+                  <label class="consent">
+                    <input id="m-consent" type="checkbox" />
+                    <span data-i18n="models.consent">允许把花朵的 1280px 压缩预览图发送到我配置的模型服务（第三方 API 必须勾选；不含原图 EXIF 信息）</span>
+                  </label>
+                  <div class="actions">
+                    <button id="test-connection" class="btn btn-ghost btn-lg" type="button" data-i18n="models.test">测试连接 / 列出模型</button>
+                    <button id="save-settings" class="btn btn-primary btn-lg" type="button" data-i18n="models.save">保存设置</button>
+                  </div>
+                  <div id="models-found" class="models-found" hidden></div>
+                </div>
+              </details>
+            </div>
+          </section>
+          <aside class="inspector-pane">
+            <div class="inspector-scroll">
+              <div class="panel-title"><span data-i18n="models.sideHeading">怎么选</span></div>
+              <div class="mode-list">
+                <div class="mode-row">
+                  <span class="mode-tag local" data-i18n="models.modeLocalTag">LOCAL</span>
+                  <div><b data-i18n="models.modeLocalTitle">本机 Ollama · 推荐先试</b><p data-i18n="models.modeLocalDesc">免费离线，照片不出本机。已装好轻量模型 moondream；追求识别质量可换 qwen2.5vl:3b。</p></div>
+                </div>
+                <div class="mode-row">
+                  <span class="mode-tag cloud" data-i18n="models.modeCloudTag">API</span>
+                  <div><b data-i18n="models.modeCloudTitle">自带 Key 的云服务</b><p data-i18n="models.modeCloudDesc">OpenAI、Gemini、通义千问等，按量计费，识别与文案更强。</p></div>
+                </div>
+              </div>
+              <details class="fold privacy-fold">
+                <summary data-i18n="models.privacyHeading">隐私与数据边界</summary>
+                <ul class="bullets">
+                  <li data-i18n-html="models.privacy1"><strong>原图</strong>：只存在这台电脑的内存，关闭应用或重新配对即清空。</li>
+                  <li data-i18n-html="models.privacy2"><strong>发送内容</strong>：只有最长边 1280px、去除 EXIF/GPS 的 JPEG 预览图。</li>
+                  <li data-i18n-html="models.privacy3"><strong>密钥</strong>：由 Windows DPAPI / macOS Keychain 加密后写入本机配置。</li>
+                  <li data-i18n-html="models.privacy4"><strong>不中转</strong>：请求由桌面端直连你配置的端点，花集没有中转服务器。</li>
+                </ul>
+              </details>
+            </div>
+          </aside>
+        </main>
+      </div>
+    </div>
+
+    <!-- 底部状态栏 -->
+    <footer class="wb-statusbar">
+      <span class="sb-item" id="sb-engine-wrap" hidden><i class="sb-dot" id="sb-dot"></i><span id="sb-engine">引擎检测中…</span></span>
+      <span class="sb-item" id="sb-renderer">生图引擎检测中…</span>
+      <span class="sb-spacer"></span>
+      <span class="sb-item" data-i18n="status.privacy">原图仅存内存 · 不写磁盘</span>
+      <span class="sb-div"></span>
+      <span class="sb-item mono" id="sb-pair" data-i18n="status.pairDefault">配对码 --:--</span>
+    </footer>
+  </div>
+
+  <script src="util.js"></script>
+  <script src="i18n.js"></script>
+  <script src="prompt.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+# Local CPU Ollama runtime (downloadable via scripts/install-cpu-ollama.mjs)
+.runtime/
+
+# Local image-generation runtime and weights (not committed)
+.runtime/sd/
+
+# Build output / local installers (not committed)
+release/
+models/

@@ -1,0 +1,105 @@
+{
+  "name": "huaji-desktop",
+  "productName": "花集 Huaji",
+  "version": "0.1.0",
+  "private": true,
+  "description": "花集 Huaji Desktop — 本地花朵壁纸工作台（局域网配对、原图仅内存、多协议识别与本地出图）",
+  "author": "Huaji",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "dev": "npm run build && node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs",
+    "smoke": "npm run build && node scripts/smoke-pairing.mjs",
+    "install-runtime": "node scripts/install-cpu-ollama.mjs",
+    "install-model": "node scripts/install-small-vision-model.mjs",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/qrcode": "^1.5.5",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "build": {
+    "appId": "com.huaji.desktop",
+    "productName": "花集 Huaji",
+    "copyright": "Copyright © 2026 Huaji",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "src/renderer/**/*",
+      "src/renderer/index.html",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "ios",
+        "to": "ios"
+      },
+      {
+        "from": "assets",
+        "to": "assets"
+      },
+      {
+        "from": ".runtime/ollama",
+        "to": "ollama",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": ".runtime/sd",
+        "to": "sd",
+        "filter": [
+          "**/*",
+          "!models/**"
+        ]
+      }
+    ],
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "花集 Huaji",
+      "installerIcon": "assets/icon.ico",
+      "uninstallDisplayName": "花集 Huaji"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable-${arch}.${ext}"
+    }
+  },
+  "license": "MIT"
+}
