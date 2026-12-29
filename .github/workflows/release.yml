@@ -33,8 +33,14 @@ jobs:
       - name: Run smoke tests
         run: npm run smoke
 
+      - name: Install CPU Ollama runtime (bundled engine)
+        run: npm run install-runtime
+
+      - name: Install sd-cli runtime (bundled engine)
+        run: npm run install-sd-runtime
+
       - name: Build installer (unsigned)
-        run: npm run dist
+        run: npx electron-builder --win nsis portable --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
           ELECTRON_BUILDER_ALLOW_UNRESOLVED_DEPENDENCIES: 'true'

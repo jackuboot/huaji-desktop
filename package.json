@@ -15,7 +15,8 @@
     "install-runtime": "node scripts/install-cpu-ollama.mjs",
     "install-model": "node scripts/install-small-vision-model.mjs",
     "pack": "npm run build && electron-builder --dir",
-    "dist": "npm run build && electron-builder --win nsis portable"
+    "dist": "npm run build && electron-builder --win nsis portable",
+    "install-sd-runtime": "node scripts/install-sd-runtime.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
