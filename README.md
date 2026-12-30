@@ -49,10 +49,7 @@ npm run dist   # 生成 NSIS 安装包与便携版
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+The published `v0.1.0` Windows installer is **unsigned**. Windows SmartScreen may show an "unknown publisher" warning; verify the SHA-256 checksum listed on the [official download page](https://huaji-site.pages.dev/download/) before running it. No code-signing certificate is currently held; if free open-source signing is approved later, releases will be re-signed and this section updated.
 
-- Committers and reviewers: [jackuboot](https://github.com/jackuboot)
-- Approvers: [jackuboot](https://github.com/jackuboot)
-
-This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+This program does not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 
