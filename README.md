@@ -2,6 +2,10 @@
 
 本地花朵壁纸工作台：手机扫码配对直传原图（原图仅存内存），多协议视觉模型识别花朵，本地 CPU 生成壁纸（stable-diffusion.cpp + DreamShaper8 LCM）。
 
+**官方网站 / Official website:** [https://huaji-site.pages.dev](https://huaji-site.pages.dev) — 产品说明、使用指南、常见问题与桌面端下载页（[Download page](https://huaji-site.pages.dev/download/)），提供简体中文 / English / 日本語 / Español / Français / Deutsch 六语内容。
+
+花集（Huaji / Flower Wallpaper Studio）是一款免费、无广告的本地花朵壁纸工具：用手机拍下花朵，通过局域网直连传到电脑，在桌面端本地识别并合成壁纸，无需注册账号，原图与成品壁纸都不会上传到服务器。
+
 - Windows 10/11 x64
 - Electron + TypeScript
 - 六语界面：简体中文 / English / 日本語 / Español / Français / Deutsch
