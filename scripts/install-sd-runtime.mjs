@@ -20,7 +20,7 @@ function findCpuAsset(assets) {
 
 async function main() {
   const res = await fetch(API, {
-    headers: { 'User-Agent': 'huaji-desktop-installer', Accept: 'application/vnd.github+json' },
+    headers: { 'User-Agent': 'petalshot-desktop-installer', Accept: 'application/vnd.github+json' },
     signal: AbortSignal.timeout(60_000),
   });
   if (!res.ok) throw new Error(`release API HTTP ${res.status}`);
@@ -33,7 +33,7 @@ async function main() {
   fs.mkdirSync(TARGET, { recursive: true });
   if (!(fs.existsSync(zipPath) && fs.statSync(zipPath).size === asset.size)) {
     const r = await fetch(asset.browser_download_url, {
-      headers: { 'User-Agent': 'huaji-desktop-installer' },
+      headers: { 'User-Agent': 'petalshot-desktop-installer' },
       signal: AbortSignal.timeout(10 * 60_000),
     });
     if (!r.ok || !r.body) throw new Error(`download HTTP ${r.status}`);

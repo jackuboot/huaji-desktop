@@ -29,9 +29,9 @@ SignPath 的原文要点：
 
 ## 重新申请时要填的内容（和上次相同，可复用）
 
-- Repository URL: `https://github.com/jackuboot/huaji-desktop`
+- Repository URL: `https://github.com/jackuboot/petalshot-desktop`
 - Homepage URL: `https://huaji-site.pages.dev/`
-- Download URL: `https://github.com/jackuboot/huaji-desktop/releases/tag/v0.1.0`（更新为最新版本）
+- Download URL: `https://github.com/jackuboot/petalshot-desktop/releases/tag/v0.1.0`（更新为最新版本）
 - License: `MIT`
 - Build System: `GitHub Actions`
 - 团队成员需在 GitHub 与 SignPath 开启 MFA

@@ -1,5 +1,5 @@
 {
-  "name": "huaji-desktop",
+  "name": "petalshot-desktop",
   "productName": "瓣影 PetalShot",
   "version": "0.1.0",
   "private": true,
@@ -29,7 +29,7 @@
     "qrcode": "^1.5.4"
   },
   "build": {
-    "appId": "com.huaji.desktop",
+    "appId": "com.petalshot.desktop",
     "productName": "瓣影 PetalShot",
     "copyright": "Copyright © 2026 PetalShot",
     "directories": {
@@ -97,10 +97,10 @@
       "shortcutName": "瓣影 PetalShot",
       "installerIcon": "assets/icon.ico",
       "uninstallDisplayName": "瓣影 PetalShot",
-      "artifactName": "${name}-${version}-setup-${arch}.${ext}"
+      "artifactName": "${name}-${version}-win-${arch}.${ext}"
     },
     "portable": {
-      "artifactName": "${name}-${version}-portable-${arch}.${ext}"
+      "artifactName": "${name}-${version}-portable-win-${arch}.${ext}"
     },
     "artifactName": "${name}-${version}-${arch}.${ext}"
   },

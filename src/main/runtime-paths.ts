@@ -53,8 +53,8 @@ export function configureUserDataDir(): void {
   const app = electronApp();
   if (!app) return;
   const root = app.getPath('appData');
-  const stable = path.join(root, 'huaji-desktop');
-  const legacyNames = ['花集 Huaji', '瓣影 PetalShot'];
+  const stable = path.join(root, 'petalshot-desktop');
+  const legacyNames = ['花集 Huaji', '瓣影 PetalShot', 'huaji-desktop'];
   try {
     if (!fs.existsSync(stable)) {
       for (const legacy of legacyNames) {
@@ -74,7 +74,7 @@ export function configureUserDataDir(): void {
 /**
  * User-writable directory for downloaded model weights. Installers stay small:
  * the SD weights (2.1 GB) are downloaded here on first use, never shipped in
- * the package. Packaged: %APPDATA%/huaji-desktop/models; dev: <appPath>/.models.
+ * the package. Packaged: %APPDATA%/petalshot-desktop/models; dev: <appPath>/.models.
  */
 export function modelsDir(): string {
   const base = electronApp()?.getPath?.('userData');
