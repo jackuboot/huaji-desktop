@@ -10,7 +10,9 @@ import { publicSettings, saveSettings, type PublicModelSettings, type SaveSettin
 import { ensureLocalRuntime, stopLocalRuntime } from './local-runtime';
 import { cleanupWallpapers, renderWallpaper, wallpaperAvailability, wallpaperDir, type WallpaperRequest, type WallpaperResult } from './wallpaper';
 import { localizeError, setCurrentLang, translationBundle, tr } from './i18n';
-import { iconPath, rendererHtmlPath } from './runtime-paths';
+import { configureUserDataDir, iconPath, rendererHtmlPath } from './runtime-paths';
+
+configureUserDataDir();
 import { cancelSdDownload, downloadSdModel, sdDownloadState } from './model-download';
 import { setUiLanguage } from './settings';
 import { isLang } from '../shared/languages';
@@ -183,7 +185,7 @@ function createWindow(): void {
     minHeight: 600,
     title: tr('app.title'),
     backgroundColor: '#faf8f2',
-    // Official Huaji flower mark, shared with the website's apple-touch-icon / OG image.
+    // Official PetalShot flower mark, shared with the website's apple-touch-icon / OG image.
     icon: iconPath(),
     autoHideMenuBar: true,
     webPreferences: {

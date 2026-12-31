@@ -44,6 +44,34 @@ export function rendererHtmlPath(): string {
 }
 
 /**
+ * Pin the Electron userData directory to a stable name across the
+ * 花集 → 瓣影 rebrand, migrating an existing installation once. Call before
+ * app.whenReady(); otherwise changing productName would silently create a new
+ * %APPDATA%/瓣影 PetalShot folder and orphan downloaded models and settings.
+ */
+export function configureUserDataDir(): void {
+  const app = electronApp();
+  if (!app) return;
+  const root = app.getPath('appData');
+  const stable = path.join(root, 'huaji-desktop');
+  const legacyNames = ['花集 Huaji', '瓣影 PetalShot'];
+  try {
+    if (!fs.existsSync(stable)) {
+      for (const legacy of legacyNames) {
+        const from = path.join(root, legacy);
+        if (fs.existsSync(from)) {
+          fs.renameSync(from, stable);
+          break;
+        }
+      }
+    }
+  } catch {
+    // Migration is best-effort; never block app startup.
+  }
+  app.setPath('userData', stable);
+}
+
+/**
  * User-writable directory for downloaded model weights. Installers stay small:
  * the SD weights (2.1 GB) are downloaded here on first use, never shipped in
  * the package. Packaged: %APPDATA%/huaji-desktop/models; dev: <appPath>/.models.

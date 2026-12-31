@@ -6,7 +6,7 @@
 import type { Lang } from './languages';
 
 const zh = {
-  'app.title': '花集 Huaji Desktop · 本地壁纸工作台',
+  'app.title': '瓣影 PetalShot Desktop · 本地壁纸工作台',
   'brand.sub': '壁纸工作台',
   'nav.pair': '连接手机',
   'nav.studio': '工作台',
@@ -231,7 +231,7 @@ const zh = {
   'models.privacy1': '<strong>原图</strong>：只存在这台电脑的内存，关闭应用或重新配对即清空。',
   'models.privacy2': '<strong>发送内容</strong>：只有最长边 1280px、去除 EXIF/GPS 的 JPEG 预览图。',
   'models.privacy3': '<strong>密钥</strong>：由 Windows DPAPI / macOS Keychain 加密后写入本机配置。',
-  'models.privacy4': '<strong>不中转</strong>：请求由桌面端直连你配置的端点，花集没有中转服务器。',
+  'models.privacy4': '<strong>不中转</strong>：请求由桌面端直连你配置的端点，瓣影没有中转服务器。',
   'models.summaryLocal': 'LOCAL · 本机模型',
   'models.summaryCloud': 'BYO KEY · 第三方',
   'models.summaryNoModel': '未设置模型',
@@ -333,7 +333,7 @@ export type MsgKey = keyof typeof zh;
 export type Messages = Record<MsgKey, string>;
 
 const en: Messages = {
-  'app.title': 'Huaji Desktop · Local Wallpaper Studio',
+  'app.title': 'PetalShot Desktop · Local Wallpaper Studio',
   'brand.sub': 'Wallpaper Studio',
   'nav.pair': 'Connect Phone',
   'nav.studio': 'Studio',
@@ -558,7 +558,7 @@ const en: Messages = {
   'models.privacy1': '<strong>Originals</strong> stay in this computer\'s memory only and are cleared when the app closes or pairing rotates.',
   'models.privacy2': '<strong>Sent data</strong> is only a JPEG preview up to 1280px with EXIF/GPS stripped.',
   'models.privacy3': '<strong>Keys</strong> are encrypted by Windows DPAPI / macOS Keychain before being written locally.',
-  'models.privacy4': '<strong>No relay</strong>: the desktop app connects directly to your endpoint; Huaji runs no relay server.',
+  'models.privacy4': '<strong>No relay</strong>: the desktop app connects directly to your endpoint; PetalShot runs no relay server.',
   'models.summaryLocal': 'LOCAL · Local model',
   'models.summaryCloud': 'BYO KEY · Third party',
   'models.summaryNoModel': 'No model set',
@@ -657,7 +657,7 @@ const en: Messages = {
 };
 
 const ja: Messages = {
-  'app.title': '花集 Huaji Desktop · ローカル壁紙スタジオ',
+  'app.title': '瓣影 PetalShot Desktop · ローカル壁紙スタジオ',
   'brand.sub': '壁紙スタジオ',
   'nav.pair': 'スマホ接続',
   'nav.studio': 'スタジオ',
@@ -882,7 +882,7 @@ const ja: Messages = {
   'models.privacy1': '<strong>原画</strong>はこのPCのメモリにのみ存在し、アプリを閉じるか再ペアリングで消去されます。',
   'models.privacy2': '<strong>送信内容</strong>は最長辺1280px・EXIF/GPS除去済みのJPEGプレビューのみです。',
   'models.privacy3': '<strong>キー</strong>はWindows DPAPI / macOS Keychainで暗号化してローカル保存します。',
-  'models.privacy4': '<strong>中継なし</strong>：デスクトップから設定したエンドポイントへ直接接続し、花集は中継サーバーを運営しません。',
+  'models.privacy4': '<strong>中継なし</strong>：デスクトップから設定したエンドポイントへ直接接続し、瓣影は中継サーバーを運営しません。',
   'models.summaryLocal': 'LOCAL · ローカルモデル',
   'models.summaryCloud': 'BYO KEY · 外部サービス',
   'models.summaryNoModel': 'モデル未設定',
@@ -981,7 +981,7 @@ const ja: Messages = {
 };
 
 const es: Messages = {
-  'app.title': 'Huaji Desktop · Estudio local de fondos de pantalla',
+  'app.title': 'PetalShot Desktop · Estudio local de fondos de pantalla',
   'brand.sub': 'Estudio de fondos',
   'nav.pair': 'Conectar móvil',
   'nav.studio': 'Estudio',
@@ -1206,7 +1206,7 @@ const es: Messages = {
   'models.privacy1': '<strong>Originales</strong>: solo en la memoria de este equipo; se borran al cerrar la app o renovar el emparejamiento.',
   'models.privacy2': '<strong>Envío</strong>: únicamente una vista previa JPEG de hasta 1280px sin EXIF/GPS.',
   'models.privacy3': '<strong>Claves</strong>: cifradas con Windows DPAPI / macOS Keychain antes de guardarse en local.',
-  'models.privacy4': '<strong>Sin intermediario</strong>: el escritorio se conecta directamente a tu endpoint; Huaji no tiene servidor de retransmisión.',
+  'models.privacy4': '<strong>Sin intermediario</strong>: el escritorio se conecta directamente a tu endpoint; PetalShot no tiene servidor de retransmisión.',
   'models.summaryLocal': 'LOCAL · Modelo local',
   'models.summaryCloud': 'BYO KEY · Terceros',
   'models.summaryNoModel': 'Sin modelo',
@@ -1305,7 +1305,7 @@ const es: Messages = {
 };
 
 const fr: Messages = {
-  'app.title': 'Huaji Desktop · Studio local de fonds d\'écran',
+  'app.title': 'PetalShot Desktop · Studio local de fonds d\'écran',
   'brand.sub': 'Studio de fonds',
   'nav.pair': 'Connecter le téléphone',
   'nav.studio': 'Atelier',
@@ -1530,7 +1530,7 @@ const fr: Messages = {
   'models.privacy1': '<strong>Originaux</strong> : uniquement en mémoire sur cet ordinateur, effacés à la fermeture ou au renouvellement du couplage.',
   'models.privacy2': '<strong>Envoi</strong> : uniquement un aperçu JPEG de 1280 px maximum, sans EXIF/GPS.',
   'models.privacy3': '<strong>Clés</strong> : chiffrées par Windows DPAPI / macOS Keychain avant enregistrement local.',
-  'models.privacy4': '<strong>Aucun relais</strong> : l\'application se connecte directement à votre point d\'accès ; Huaji n\'a pas de serveur relais.',
+  'models.privacy4': '<strong>Aucun relais</strong> : l\'application se connecte directement à votre point d\'accès ; PetalShot n\'a pas de serveur relais.',
   'models.summaryLocal': 'LOCAL · Modèle local',
   'models.summaryCloud': 'BYO KEY · Tiers',
   'models.summaryNoModel': 'Aucun modèle',
@@ -1629,7 +1629,7 @@ const fr: Messages = {
 };
 
 const de: Messages = {
-  'app.title': 'Huaji Desktop · Lokales Hintergrundbild-Studio',
+  'app.title': 'PetalShot Desktop · Lokales Hintergrundbild-Studio',
   'brand.sub': 'Hintergrund-Studio',
   'nav.pair': 'Handy verbinden',
   'nav.studio': 'Studio',
@@ -1854,7 +1854,7 @@ const de: Messages = {
   'models.privacy1': '<strong>Originale</strong> liegen nur im Arbeitsspeicher dieses Computers und werden beim Schließen oder neuer Kopplung gelöscht.',
   'models.privacy2': '<strong>Übertragen</strong> wird nur eine JPEG-Vorschau mit maximal 1280px ohne EXIF/GPS.',
   'models.privacy3': '<strong>Schlüssel</strong> werden vor dem lokalen Speichern durch Windows DPAPI / macOS Keychain verschlüsselt.',
-  'models.privacy4': '<strong>Kein Relay</strong>: die App verbindet sich direkt mit deinem Endpunkt; Huaji betreibt keinen Zwischenserver.',
+  'models.privacy4': '<strong>Kein Relay</strong>: die App verbindet sich direkt mit deinem Endpunkt; PetalShot betreibt keinen Zwischenserver.',
   'models.summaryLocal': 'LOCAL · Lokales Modell',
   'models.summaryCloud': 'BYO KEY · Drittanbieter',
   'models.summaryNoModel': 'Kein Modell gesetzt',

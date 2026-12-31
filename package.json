@@ -1,10 +1,10 @@
 {
   "name": "huaji-desktop",
-  "productName": "花集 Huaji",
+  "productName": "瓣影 PetalShot",
   "version": "0.1.0",
   "private": true,
-  "description": "花集 Huaji Desktop — 本地花朵壁纸工作台（局域网配对、原图仅内存、多协议识别与本地出图）",
-  "author": "Huaji",
+  "description": "瓣影 PetalShot Desktop — 本地花朵壁纸工作台（局域网配对、原图仅内存、多协议识别与本地出图）",
+  "author": "PetalShot",
   "main": "dist/main/index.js",
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -30,8 +30,8 @@
   },
   "build": {
     "appId": "com.huaji.desktop",
-    "productName": "花集 Huaji",
-    "copyright": "Copyright © 2026 Huaji",
+    "productName": "瓣影 PetalShot",
+    "copyright": "Copyright © 2026 PetalShot",
     "directories": {
       "output": "release",
       "buildResources": "assets"
@@ -94,9 +94,9 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "花集 Huaji",
+      "shortcutName": "瓣影 PetalShot",
       "installerIcon": "assets/icon.ico",
-      "uninstallDisplayName": "花集 Huaji",
+      "uninstallDisplayName": "瓣影 PetalShot",
       "artifactName": "${name}-${version}-setup-${arch}.${ext}"
     },
     "portable": {

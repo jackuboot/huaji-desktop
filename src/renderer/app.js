@@ -1,5 +1,5 @@
 /**
- * Huaji Desktop renderer — application state, views and interactions.
+ * PetalShot Desktop renderer — application state, views and interactions.
  * Shared helpers, dictionaries and prompt planning live in util.js / i18n.js / prompt.js.
  */
 const { escapeHtml, formatBytes, formatTime, firstCleanValue } = window.HuajiUtil;
@@ -789,7 +789,7 @@ function saveWallpaper(wp) {
   if (!wp?.dataUrl) return;
   const a = document.createElement('a');
   a.href = wp.dataUrl;
-  a.download = `huaji-wallpaper-${wp.id}.jpg`;
+  a.download = `petalshot-wallpaper-${wp.id}.jpg`;
   document.body.appendChild(a);
   a.click();
   a.remove();

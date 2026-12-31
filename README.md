@@ -1,10 +1,10 @@
-# 花集 Huaji Desktop
+# 瓣影 PetalShot Desktop
 
 本地花朵壁纸工作台：手机扫码配对直传原图（原图仅存内存），多协议视觉模型识别花朵，本地 CPU 生成壁纸（stable-diffusion.cpp + DreamShaper8 LCM）。
 
-**官方网站 / Official website:** [https://huaji-site.pages.dev](https://huaji-site.pages.dev) — 产品说明、使用指南、常见问题与桌面端下载页（[Download page](https://huaji-site.pages.dev/download/)），提供简体中文 / English / 日本語 / Español / Français / Deutsch 六语内容。
+**官方网站 / Official website:** [https://petalshot.com](https://petalshot.com) — 产品说明、使用指南、常见问题与桌面端下载页（[Download page](https://petalshot.com/download/)），提供简体中文 / English / 日本語 / Español / Français / Deutsch 六语内容。
 
-花集（Huaji / Flower Wallpaper Studio）是一款免费、无广告的本地花朵壁纸工具：用手机拍下花朵，通过局域网直连传到电脑，在桌面端本地识别并合成壁纸，无需注册账号，原图与成品壁纸都不会上传到服务器。
+瓣影（PetalShot / Local Flower Wallpaper Studio）是一款免费、无广告的本地花朵壁纸工具：用手机拍下花朵，通过局域网直连传到电脑，在桌面端本地识别并合成壁纸，无需注册账号，原图与成品壁纸都不会上传到服务器。
 
 - Windows 10/11 x64
 - Electron + TypeScript
@@ -49,7 +49,7 @@ npm run dist   # 生成 NSIS 安装包与便携版
 
 ## Code signing policy
 
-The published `v0.1.0` Windows installer is **unsigned**. Windows SmartScreen may show an "unknown publisher" warning; verify the SHA-256 checksum listed on the [official download page](https://huaji-site.pages.dev/download/) before running it. No code-signing certificate is currently held; if free open-source signing is approved later, releases will be re-signed and this section updated.
+The published `v0.1.0` Windows installer is **unsigned**. Windows SmartScreen may show an "unknown publisher" warning; verify the SHA-256 checksum listed on the [official download page](https://petalshot.com/download/) before running it. No code-signing certificate is currently held; if free open-source signing is approved later, releases will be re-signed and this section updated.
 
 This program does not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 

@@ -138,7 +138,7 @@ function toJpegDataUrl(img: Electron.NativeImage): string {
   return `data:image/jpeg;base64,${jpeg.toString('base64')}`;
 }
 
-/** Give a locally rendered wallpaper a small Huaji mark in the corner. */
+/** Give a locally rendered wallpaper a small PetalShot mark in the corner. */
 function stampLogo(img: Electron.NativeImage, outPath: string): void {
   const size = img.getSize();
   let mark: Electron.NativeImage | null = null;
